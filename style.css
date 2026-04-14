@@ -1,0 +1,516 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a2e, #16213e);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* ========= UTILITÁRIOS ========= */
+.hidden {
+  display: none !important;
+}
+
+/* ========= MENU ========= */
+/* ========= MENU ========= */
+.menu-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 100;
+  animation: fadeIn 0.4s ease;
+  background-image: url("./PASTA GIFS/img/ChicaPixelTelaInicial.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-left: 70px;
+  image-rendering: pixelated;
+}
+
+.menu-box {
+  background: #1a0a00;
+  border: 4px solid #ff6600;
+  border-radius: 0;
+  padding: 40px 50px;
+  text-align: center;
+  min-width: 360px;
+  box-shadow: 4px 4px 0px #ff6600, 8px 8px 0px #7a2f00;
+}
+
+.menu-title {
+  font-size: 2.2rem;
+  color: #ffcc00;
+  margin-bottom: 6px;
+  text-shadow: 3px 3px 0px #7a5f00, -1px -1px 0 #000;
+  letter-spacing: 2px;
+  font-family: 'Courier New', monospace;
+}
+
+.menu-subtitle {
+  color: #ff9944;
+  font-size: 0.85rem;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  font-family: 'Courier New', monospace;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-btn {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: 3px solid #ff6600;
+  border-radius: 0;
+  cursor: pointer;
+  background: #2a1000;
+  color: #ffcc00;
+  letter-spacing: 2px;
+  font-family: 'Courier New', monospace;
+  transition: all 0.1s;
+  box-shadow: 3px 3px 0px #7a2f00;
+  text-transform: uppercase;
+}
+
+.menu-btn:hover {
+  background: #ff6600;
+  color: #1a0a00;
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0px #7a2f00;
+}
+
+.menu-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #7a2f00;
+}
+
+.menu-btn.primary {
+  background: #ff6600;
+  color: #1a0a00;
+  border-color: #ffcc00;
+  font-size: 1rem;
+  box-shadow: 3px 3px 0px #ffcc00;
+}
+
+.menu-btn.primary:hover {
+  background: #ffcc00;
+  box-shadow: 5px 5px 0px #ff6600;
+}
+
+.menu-btn.danger {
+  background: #2a0000;
+  border-color: #ff2222;
+  color: #ff6666;
+  box-shadow: 3px 3px 0px #7a0000;
+}
+
+.menu-btn.danger:hover {
+  background: #ff2222;
+  color: #fff;
+}
+
+.menu-btn.secondary {
+  background: #2a1000;
+  color: #ffcc00;
+  border: 3px solid #ff6600;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  border-radius: 0;
+  cursor: pointer;
+  transition: all 0.1s;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  box-shadow: 3px 3px 0px #7a2f00;
+}
+
+.menu-btn.secondary:hover {
+  background: #ff6600;
+  color: #1a0a00;
+}
+
+/* ========= CONFIGURAÇÕES DE TECLAS ========= */
+.key-config {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.key-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2a1000;
+  padding: 10px 14px;
+  border: 2px solid #ff6600;
+  border-radius: 0;
+}
+
+.key-row span {
+  color: #ffcc00;
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.key-btn {
+  background: #1a0a00;
+  color: #ffcc00;
+  border: 2px solid #ff6600;
+  border-radius: 0;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-width: 90px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 2px;
+  box-shadow: 2px 2px 0px #7a2f00;
+  transition: all 0.1s;
+}
+
+.key-btn:hover {
+  background: #ff6600;
+  color: #1a0a00;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #7a2f00;
+}
+
+.key-btn.listening {
+  background: #ffcc00;
+  color: #1a0a00;
+  border-color: #fff;
+  animation: pixel-pulse 0.5s infinite alternate;
+}
+
+@keyframes pixel-pulse {
+  from { box-shadow: 2px 2px 0px #ff6600; }
+  to   { box-shadow: 4px 4px 0px #ff6600; }
+}
+
+/* ========= ANIMAÇÕES ========= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0px rgba(247,183,49,0.4); }
+  to   { box-shadow: 0 0 14px rgba(247,183,49,0.8); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ========= JOGO ========= */
+.game-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.wrap {
+  width: 960px;
+  max-width: 100%;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.hud div {
+  background: rgba(0,0,0,0.25);
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.screen {
+  width: 100%;
+  height: 540px;
+  background: none;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 6px solid rgba(0,0,0,0.1);
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  will-change: transform;
+}
+
+:root {
+  --tile: 48px;
+}
+
+.tile {
+  position: absolute;
+  width: var(--tile);
+  height: var(--tile);
+}
+
+.tile.ground {
+  background: transparent;
+  border: none;
+}
+
+.tile.platform {
+  background: linear-gradient(#A52A2A, #8B4513);
+  border: 3px solid #800000;
+  border-radius: 4px;
+}
+
+.player {
+  position: absolute;
+  width: 129px;
+  height: 129px;
+  background-color: transparent;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  image-rendering: pixelated;
+  z-index: 5;
+}
+
+.coin {
+  position: absolute;
+  width: calc(var(--tile) * 1.0);
+  height: calc(var(--tile) * 1.0);
+  border-radius: 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 4;
+}
+
+.enemy {
+  position: absolute;
+  width: calc(var(--tile) * 2.0);
+  height: calc(var(--tile) * 2.0);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  image-rendering: pixelated;
+}
+
+.bg-parallax {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1000%;
+  height: 100%;
+  background-image: url("./PASTA GIFS/img/FundoJogo (2).png");
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  z-index: 0;
+  will-change: transform;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  background-image: url("./PASTA GIFS/img/ChicaGameOver.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  padding: 150px;
+}
+
+.card h2 {
+  font-size: 3.5rem;
+  color: #ff2222;
+  text-shadow: 0 0 20px #0a0909, 0 0 40px #ff0000, 0 0 60px #ff4444;
+  margin-top: auto;
+  animation: pulse 1s infinite alternate;
+}
+
+.card p {
+  color: #ff6666;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px #ff0000, 0 0 100  px #0a0909;
+  margin-top: 10px;
+  margin-bottom: auto;
+}
+
+.card-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f7b731, #f0932b);
+  color: #1a1a1a;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(247,183,49,0.4);
+}
+
+.foot {
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.jumpscare {
+  position: absolute;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jumpscare img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ========= FASE CONCLUÍDA ========= */
+.phase-complete {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.phase-box {
+  background: #1a0a00;
+  border: 4px solid #ffcc00;
+  padding: 50px 60px;
+  text-align: center;
+  box-shadow: 6px 6px 0px #ff6600;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+}
+
+.phase-box h2 {
+  font-size: 2.5rem;
+  color: #ffcc00;
+  text-shadow: 3px 3px 0px #7a5f00;
+  letter-spacing: 2px;
+}
+
+.phase-box p {
+  color: #ff9944;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+@keyframes moltenWarning {
+  from { background-color: rgba(255, 50, 0, 0.4); transform: scaleX(0.8); }
+  to   { background-color: rgba(255, 200, 0, 0.9); transform: scaleX(1.2); }
+}
+
+/*PULAR FASE*/
+
+.phase-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffcc00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.phase-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.phase-num-btn {
+  width: 40px;
+  height: 40px;
+  background: #2a1000;
+  color: #ffcc00;
+  border: 2px solid #ff6600;
+  border-radius: 0;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 2px 2px 0px #7a2f00;
+}
+
+.phase-num-btn:hover {
+  background: #ff6600;
+  color: #1a0a00;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #7a2f00;
+}
+
+.phase-num-btn.active {
+  background: #ff6600;
+  color: #1a0a00;
+  border-color: #ffcc00;
+  box-shadow: 2px 2px 0px #ffcc00;
+}
+
+

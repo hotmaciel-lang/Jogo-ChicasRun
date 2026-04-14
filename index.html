@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="game-wrap" id="gameWrap">
+    <div class="wrap">
+      <header class="hud">
+        <div>Pontos: <span id="score">0</span></div>
+        <div>Fase: <span id="phaseDisplay">1</span> | Vidas: <span id="lives">10</span></div>
+      </header>
+      <div class="screen" id="screen">
+
+        <div class="bg-parallax" id="bgParallax"></div>
+        <div class="world" id="world"></div>
+
+        <!-- ========= MENU INICIAL ========= -->
+        <div class="menu-screen" id="menuScreen">
+          <div class="menu-box">
+  <h1 class="menu-title">🍕 ChicasRun</h1>
+  <p class="menu-subtitle">Colete pizzas e desvie dos inimigos!</p>
+  <div class="menu-buttons">
+    <button class="menu-btn primary" id="btnStart">▶ Iniciar Jogo</button>
+
+    <!-- SELETOR DE FASE -->
+    <div class="phase-select">
+      <span>Fase:</span>
+      <div class="phase-btns">
+        <button class="phase-num-btn active" id="phaseBtn1">1</button>
+        <button class="phase-num-btn" id="phaseBtn2">2</button>
+        <button class="phase-num-btn" id="phaseBtn3">3</button>
+        <button class="phase-num-btn" id="phaseBtn4">4</button>
+        <button class="phase-num-btn" id="phaseBtn5">5</button>
+      </div>
+    </div>
+
+    <button class="menu-btn" id="btnConfig">⚙ Configurações</button>
+    <button class="menu-btn danger" id="btnExit">✕ Sair</button>
+  </div>
+</div>
+        </div>
+
+        <!-- ========= TELA DE CONFIGURAÇÕES ========= -->
+        <div class="menu-screen hidden" id="configScreen">
+          <div class="menu-box">
+            <h2 class="menu-title">⚙ Configurações</h2>
+            <p class="menu-subtitle">Clique em uma ação e pressione a tecla desejada</p>
+            <div class="key-config">
+              <div class="key-row">
+                <span>Mover Esquerda</span>
+                <button class="key-btn" id="keyLeft" data-action="left"></button>
+              </div>
+              <div class="key-row">
+                <span>Mover Direita</span>
+                <button class="key-btn" id="keyRight" data-action="right"></button>
+              </div>
+              <div class="key-row">
+                <span>Pular</span>
+                <button class="key-btn" id="keyJump" data-action="jump"></button>
+              </div>
+            </div>
+            <div class="menu-buttons" style="margin-top: 30px;">
+              <button class="menu-btn primary" id="btnSaveConfig">💾 Salvar</button>
+              <button class="menu-btn" id="btnBackConfig">← Voltar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========= FASE CONCLUÍDA ========= -->
+        <div class="phase-complete hidden" id="phaseComplete">
+          <div class="phase-box">
+            <h2 id="phaseTitle">Fase 1 Concluída! 🎉</h2>
+            <p>Pontos: <span id="phaseScore">0</span></p>
+            <button class="menu-btn primary" id="nextPhaseBtn">Próxima Fase ▶</button>
+          </div>
+        </div>
+
+        <!-- ========= JUMPSCARE ========= -->
+        <div class="jumpscare hidden" id="jumpscare">
+          <img src="./PASTA GIFS/img/ChicaJumpscare.gif" id="jumpscareImg">
+        </div>
+
+        <!-- ========= GAME OVER ========= -->
+        <div class="overlay hidden" id="overlay">
+          <div class="card">
+            <div style="display:flex; flex-direction:column; align-items:center; margin:auto;">
+              <h2 id="overlayTitle">Game Over</h2>
+              <p>Pontos: <span id="overlayScore">0</span></p>
+            </div>
+            <div class="card-buttons">
+              <button class="btn secondary" id="menuBtn">Menu</button>
+              <button class="btn" id="restartBtn">Reiniciar</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <footer class="foot">Feito por mim (HTML / CSS / JS)</footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
